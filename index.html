@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ask Liwa · Your local guide to Al Dhafra</title>
+<meta name="description" content="Ask Liwa is a free AI guide that connects Liwa visitors to local Al Dhafra businesses, and turns unmet visitor needs into local opportunities.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#141a2e;
+    --night-2:#1e2742;
+    --sand:#f4e6cc;
+    --sand-2:#ead3a8;
+    --dune:#d9a066;
+    --sunset:#e2703a;
+    --gold:#f2b84b;
+    --palm:#2f6b4f;
+    --ink:#1c1c1c;
+    --muted:#6b6257;
+    --card:#fffaf1;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--sand);line-height:1.55}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1}
+  .ar{font-family:"Noto Kufi Arabic",sans-serif}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+
+  /* ---------- NAV ---------- */
+  nav{position:sticky;top:0;z-index:20;background:rgba(20,26,46,.85);backdrop-filter:blur(10px)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:600;text-decoration:none;font-size:18px}
+  .logo-mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--sunset));display:grid;place-items:center;font-size:17px}
+  nav ul{display:flex;gap:22px;list-style:none}
+  nav ul a{color:#d9dcea;text-decoration:none;font-size:14px}
+  nav ul a:hover{color:var(--gold)}
+  .nav-cta{background:var(--gold);color:var(--night)!important;padding:8px 16px;border-radius:999px;font-weight:600}
+  @media(max-width:720px){nav ul li:not(:last-child){display:none}}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;background:linear-gradient(180deg,var(--night) 0%,var(--night-2) 45%,#6a3f4a 75%,var(--sunset) 100%);color:#fff;overflow:hidden;padding:70px 0 0}
+  .stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 30% 8%,#fff9 50%,transparent 51%),radial-gradient(1.5px 1.5px at 55% 22%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 72% 12%,#fff9 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 28%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 45% 35%,#fff5 50%,transparent 51%);pointer-events:none}
+  .moon{position:absolute;top:60px;right:9%;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7de,#f2d38a);box-shadow:0 0 60px #f2d38a88}
+  .hero-inner{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-bottom:140px}
+  @media(max-width:900px){.hero-inner{grid-template-columns:1fr;padding-bottom:120px}}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#ffffff14;border:1px solid #ffffff25;padding:6px 14px;border-radius:999px;font-size:13px;color:var(--sand-2);margin-bottom:22px}
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+  .hero h1{font-size:clamp(40px,6vw,68px);font-weight:800;letter-spacing:-.02em}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--sunset));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .ar-tag{margin-top:14px;font-size:20px;color:var(--sand-2)}
+  .hero p.lead{margin-top:18px;font-size:18px;color:#e4e6f0;max-width:520px}
+  .hero-btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:none;cursor:pointer;font-size:15px;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-gold{background:var(--gold);color:var(--night)}
+  .btn-ghost{background:#ffffff14;color:#fff;border:1px solid #ffffff33}
+  .stat-row{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
+  .stat b{display:block;font-family:Fraunces,serif;font-size:30px;color:var(--gold)}
+  .stat span{font-size:13px;color:#c9cbe0}
+  .dunes{position:absolute;bottom:-2px;left:0;width:100%;height:150px}
+
+  /* ---------- CHAT ---------- */
+  .chat{background:var(--card);color:var(--ink);border-radius:26px;box-shadow:0 30px 60px -20px #0008;overflow:hidden;display:flex;flex-direction:column;height:520px}
+  .chat-head{background:var(--night);color:#fff;padding:16px 20px;display:flex;align-items:center;gap:12px}
+  .chat-head .avatar{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--sunset));display:grid;place-items:center;font-size:20px}
+  .chat-head b{display:block;font-size:15px}
+  .chat-head small{color:#9fe3b9;font-size:12px}
+  .demo-badge{margin-left:auto;font-size:11px;background:#ffffff1f;padding:4px 10px;border-radius:999px;color:var(--sand-2)}
+  .msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg,#fffaf1,#fbf0dc)}
+  .msg{max-width:86%;padding:11px 14px;border-radius:16px;font-size:14.5px;white-space:pre-wrap}
+  .msg.bot{background:#fff;border:1px solid #efdfc2;align-self:flex-start;border-bottom-left-radius:4px}
+  .msg.user{background:var(--night);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+  .biz{background:#fff;border:1px solid #efdfc2;border-radius:14px;padding:11px 13px;align-self:flex-start;max-width:86%}
+  .biz b{font-size:14.5px}
+  .biz .meta{font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+  .biz .acts{display:flex;gap:6px;flex-wrap:wrap}
+  .biz .acts a{font-size:12.5px;text-decoration:none;padding:6px 11px;border-radius:999px;background:var(--sand);font-weight:600}
+  .biz .acts a:hover{background:var(--gold)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px 0;background:#fbf0dc}
+  .chips button{font-size:12.5px;border:1px solid #e3cfa9;background:#fff;border-radius:999px;padding:6px 11px;cursor:pointer;font-family:inherit}
+  .chips button:hover{background:var(--gold);border-color:var(--gold)}
+  .chat-input{display:flex;gap:8px;padding:12px 14px 14px;background:#fbf0dc}
+  .chat-input input{flex:1;border:1px solid #e3cfa9;border-radius:999px;padding:12px 16px;font-size:14.5px;font-family:inherit;outline:none;background:#fff}
+  .chat-input input:focus{border-color:var(--sunset)}
+  .chat-input button{border:none;background:var(--sunset);color:#fff;border-radius:999px;width:46px;font-size:18px;cursor:pointer}
+  .typing{font-size:13px;color:var(--muted);align-self:flex-start;padding:4px 6px}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:80px 0}
+  .kicker{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sunset)}
+  .sec-title{font-size:clamp(30px,4vw,44px);margin:10px 0 14px;font-weight:800}
+  .sec-sub{color:var(--muted);max-width:620px;font-size:17px}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+  @media(max-width:800px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--card);border-radius:var(--radius);padding:26px;border:1px solid #ecdcbd}
+  .step .n{width:40px;height:40px;border-radius:12px;background:var(--night);color:var(--gold);display:grid;place-items:center;font-family:Fraunces,serif;font-weight:800;font-size:18px;margin-bottom:16px}
+  .step h3{font-size:21px;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:15px}
+
+  .explore{background:var(--night);color:#fff}
+  .explore .sec-sub{color:#b9bdd3}
+  .cats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:36px}
+  @media(max-width:900px){.cats{grid-template-columns:repeat(2,1fr)}}
+  .cat{background:var(--night-2);border:1px solid #2f3a5e;border-radius:var(--radius);padding:22px 18px;cursor:pointer;transition:.2s;text-align:left;color:#fff;font-family:inherit}
+  .cat:hover{border-color:var(--gold);transform:translateY(-3px)}
+  .cat .ic{font-size:30px}
+  .cat h3{font-size:17px;margin:10px 0 4px;font-family:Inter,sans-serif;font-weight:600}
+  .cat p{font-size:13px;color:#aab0cc}
+
+  .board{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  @media(max-width:900px){.board{grid-template-columns:1fr}}
+  .board-card{background:var(--card);border-radius:24px;padding:26px;border:1px solid #ecdcbd;box-shadow:0 20px 40px -25px #0005}
+  .board-card h3{font-size:18px;font-family:Inter,sans-serif;font-weight:600;margin-bottom:4px}
+  .board-card small{color:var(--muted)}
+  .row{margin-top:16px}
+  .row .lbl{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+  .bar{height:10px;background:var(--sand);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--sunset))}
+  .note{font-size:12px;color:var(--muted);margin-top:16px;font-style:italic}
+
+  .mission{background:linear-gradient(180deg,var(--sand),var(--sand-2))}
+  .mission-quote{font-family:Fraunces,serif;font-size:clamp(24px,3.2vw,34px);font-weight:600;max-width:820px;margin-top:18px}
+  .values{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px}
+  @media(max-width:900px){.values{grid-template-columns:1fr 1fr}}
+  .value{background:#fffaf1cc;border-radius:var(--radius);padding:20px;border:1px solid #e3cfa9}
+  .value .ic{font-size:26px}
+  .value h3{font-size:16px;font-family:Inter,sans-serif;font-weight:600;margin:8px 0 4px}
+  .value p{font-size:13.5px;color:var(--muted)}
+
+  .biz-cta{background:var(--palm);color:#fff;border-radius:28px;padding:44px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  .biz-cta h2{font-size:clamp(26px,3vw,36px)}
+  .biz-cta p{color:#d4e8dc;margin-top:8px;max-width:520px}
+
+  footer{background:var(--night);color:#aab0cc;padding:40px 0;font-size:13.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer b{color:#fff}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo"><span class="logo-mark">🐪</span> Ask Liwa</a>
+    <ul>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#explore">Explore</a></li>
+      <li><a href="#board">Opportunity Board</a></li>
+      <li><a href="#mission">Mission</a></li>
+      <li><a href="#ask" class="nav-cta">Ask now</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="stars"></div>
+  <div class="moon"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> Liwa International Festival · 11 Dec – 2 Jan</span>
+      <h1>Ask anything.<br>Find <em>local</em>.</h1>
+      <p class="ar-tag ar" dir="rtl">اسأل ليوا… ودلّك على أهل الظفرة</p>
+      <p class="lead">Your free guide to Al Dhafra's farms, cafés, shops and hidden gems. Every question you ask helps local people build what visitors need.</p>
+      <div class="hero-btns">
+        <a href="#ask" class="btn btn-gold">💬 Start asking</a>
+        <a href="#business" class="btn btn-ghost">🏪 List your business</a>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b>700K+</b><span>festival visitors last year</span></div>
+        <div class="stat"><b>Free</b><span>no app, no sign-up</span></div>
+        <div class="stat"><b>AR · EN</b><span>ask in your language</span></div>
+      </div>
+    </div>
+
+    <!-- CHAT -->
+    <div class="chat" id="ask">
+      <div class="chat-head">
+        <div class="avatar">🐪</div>
+        <div><b>Ask Liwa</b><small>● Online · local answers only</small></div>
+        <span class="demo-badge" id="modeBadge">Demo</span>
+      </div>
+      <div class="msgs" id="msgs">
+        <div class="msg bot" dir="auto">Marhaba! 👋 I'm Ask Liwa. Ask me where to eat, buy dates, find camping supplies or explore Al Dhafra.
+
+أهلاً! اسألني عن أي شي في الظفرة.</div>
+      </div>
+      <div class="chips" id="chips">
+        <button>🌴 Fresh dates</button>
+        <button>☕ Breakfast nearby</button>
+        <button>🔥 Firewood</button>
+        <button>⛽ Fuel & car care</button>
+      </div>
+      <div class="chat-input" id="form">
+        <input id="q" placeholder="Ask in English or عربي…" autocomplete="off" dir="auto">
+        <button type="button" id="send" aria-label="Send">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <svg class="dunes" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 90 C 240 20 420 140 720 70 S 1200 30 1440 80 L1440 150 L0 150 Z" fill="#d9a066"/>
+    <path d="M0 120 C 300 70 520 150 860 105 S 1260 90 1440 115 L1440 150 L0 150 Z" fill="#f4e6cc"/>
+  </svg>
+</header>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="wrap">
+    <span class="kicker">How it works</span>
+    <h2 class="sec-title">Three taps to local.</h2>
+    <p class="sec-sub">No downloads. No accounts. Just ask, like you'd ask a friend from Liwa.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Ask</h3><p>Type your question in Arabic or English, or scan an Ask Liwa QR code around the festival.</p></div>
+      <div class="step"><div class="n">2</div><h3>Find</h3><p>Get real local businesses from our checked directory, never made-up answers.</p></div>
+      <div class="step"><div class="n">3</div><h3>Go</h3><p>Call, WhatsApp or get directions in one tap. Your money stays in Al Dhafra.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPLORE -->
+<section class="explore" id="explore">
+  <div class="wrap">
+    <span class="kicker">Explore Al Dhafra</span>
+    <h2 class="sec-title">More than the dune.</h2>
+    <p class="sec-sub">Tal Moreeb is just the start. Liwa, Mezaira'a and Madinat Zayed are full of farms, food and heritage most visitors never find.</p>
+    <div class="cats">
+      <button class="cat" data-q="Where can I buy fresh Liwa dates?"><div class="ic">🌴</div><h3>Dates & farms</h3><p>Fresh from Liwa's oasis</p></button>
+      <button class="cat" data-q="Where can I get breakfast or coffee nearby?"><div class="ic">☕</div><h3>Food & cafés</h3><p>Emirati flavours, local hands</p></button>
+      <button class="cat" data-q="Where can I buy firewood and camping supplies?"><div class="ic">⛺</div><h3>Camping supplies</h3><p>Firewood, ice, gear</p></button>
+      <button class="cat" data-q="Where can I get fuel or fix my tyre?"><div class="ic">🚙</div><h3>Fuel & car care</h3><p>After the dunes</p></button>
+      <button class="cat" data-q="What heritage places can I visit in Liwa?"><div class="ic">🏰</div><h3>Heritage</h3><p>Forts, crafts, stories</p></button>
+    </div>
+  </div>
+</section>
+
+<!-- OPPORTUNITY BOARD -->
+<section id="board">
+  <div class="wrap board">
+    <div>
+      <span class="kicker">The Opportunity Board</span>
+      <h2 class="sec-title">Every unanswered question is a business waiting to happen.</h2>
+      <p class="sec-sub">When Ask Liwa can't find what a visitor wants, we don't forget it. We count it, rank it and show it publicly, so young people and families in Al Dhafra know exactly what to start next.</p>
+    </div>
+    <div class="board-card">
+      <h3>🔥 What visitors wanted but couldn't find</h3>
+      <small>Updated live during the festival</small>
+      <div class="row"><div class="lbl"><span>⛺ Camping gear rental near Tal Moreeb</span><b>47</b></div><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="row"><div class="lbl"><span>🌙 Late-night food near the dune</span><b>39</b></div><div class="bar"><i style="width:83%"></i></div></div>
+      <div class="row"><div class="lbl"><span>🚿 Car wash after dune driving</span><b>28</b></div><div class="bar"><i style="width:60%"></i></div></div>
+      <div class="row"><div class="lbl"><span>🧭 Guided desert walks</span><b>21</b></div><div class="bar"><i style="width:45%"></i></div></div>
+      <p class="note">Example data for illustration. Live numbers appear once Ask Liwa launches.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission" id="mission">
+  <div class="wrap">
+    <span class="kicker">Our mission</span>
+    <p class="mission-quote">To keep the value of every visit in Al Dhafra, by connecting visitors with local people, and turning what visitors need into new local opportunities.</p>
+    <div class="values">
+      <div class="value"><div class="ic">🏡</div><h3>Local first</h3><p>We only recommend Al Dhafra businesses.</p></div>
+      <div class="value"><div class="ic">✅</div><h3>Honest answers</h3><p>Checked listings only. If we don't know, we say so.</p></div>
+      <div class="value"><div class="ic">🌍</div><h3>Open to all</h3><p>Free, no app, Arabic and English.</p></div>
+      <div class="value"><div class="ic">🔒</div><h3>Privacy</h3><p>No sign-up. No personal data.</p></div>
+      <div class="value"><div class="ic">🤝</div><h3>Shared data</h3><p>Visitor demand belongs to the community.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS CTA -->
+<section id="business">
+  <div class="wrap">
+    <div class="biz-cta">
+      <div>
+        <h2>Own a business in Al Dhafra?</h2>
+        <p>Get listed for free and let visitors find you. Farms, cafés, shops, family businesses: if you serve visitors, we want you on Ask Liwa.</p>
+      </div>
+      <!-- Replace the number below with your team's WhatsApp number (country code, no + or spaces) -->
+      <a class="btn btn-gold" href="https://wa.me/971000000000?text=Hi%2C%20I%27d%20like%20to%20list%20my%20business%20on%20Ask%20Liwa" target="_blank" rel="noopener">📲 List my business</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>Ask Liwa</b> · Built for the Tatweer Hackathon Edition 2, Track 2: Community.<br>Answers come from a checked directory of local businesses. We never collect personal data.</div>
+    <div>Visitor figure: <a href="https://tradearabia.com/News/488185" target="_blank" rel="noopener">TradeArabia</a></div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   CONFIG
+   Paste your Google Apps Script web app URL below once the
+   backend is ready. While it's empty, the site runs in DEMO
+   mode using the sample listings further down.
+   ========================================================= */
+const API_URL = ""; // Paste your Apps Script web app URL here (ends with /exec)
+
+/* DEMO DIRECTORY: a copy of ask-liwa-directory.csv, used only while API_URL is empty.
+   Once the backend is connected, answers come from your Google Sheet instead. */
+const SAMPLE_DIRECTORY = [
+ {
+  "id": "D01",
+  "name": "[Demo] Oasis Rutab Home Farm",
+  "type": "Dates & farms",
+  "area": "Liwa Oasis",
+  "description": "Family farm selling fresh rutab and packed dates by the box. Gift boxes on request.",
+  "keywords": "dates, fresh dates, rutab, khalas, date farm, farm, fruit, gift box, souvenir, take home, local produce, تمر, تمور, رطب, مزرعة, هدية",
+  "phone": "",
+  "whatsapp": "",
+  "website": "",
+  "maps": "",
+  "onlyOnAskLiwa": true,
+  "deliversToCamp": true
+ },
+ {
+  "id": "D02",
+  "name": "[Demo] Umm Saeed's Kitchen",
+  "type": "Home kitchen",
+  "area": "Mezaira'a",
+  "description": "Home-cooked Emirati dishes such as machboos and harees. Order by noon for evening delivery.",
+  "keywords": "home food, home cooked, emirati food, local food, traditional food, machboos, majboos, harees, rice, chicken, lamb, dinner, lunch, meal, delivery, takeaway, أكل بيت, طبخ, مجبوس, هريس, عشاء, غداء, توصيل",
+  "phone": "",
+  "whatsapp": "",
+  "website": "",
+  "maps": "",
+  "onlyOnAskLiwa": true,
+  "deliversToCamp": true
+ },
+ {
+  "id": "D03",
+  "name": "[Demo] Liwa Sadu Weaving",
+  "type": "Crafts",
+  "area": "Liwa Oasis",
+  "description": "Hand-woven Sadu cushions and bags. Short weaving sessions for visitors by appointment.",
+  "keywords": "sadu, weaving, handmade, crafts, handicrafts, souvenir, gift, culture, heritage, workshop, class, activity, السدو, حرف, حرف يدوية, هدية, تراث, ورشة",
+  "phone": "",
+  "whatsapp": "",
+  "website": "",
+  "maps": "",
+  "onlyOnAskLiwa": true,
+  "deliversToCamp": false
+ },
+ {
+  "id": "D04",
+  "name": "[Demo] Dune Firewood Supply",
+  "type": "Camping supplies",
+  "area": "Near Tal Moreeb",
+  "description": "Legal firewood bundles from licensed suppliers and charcoal. Delivery to camps after sunset.",
+  "keywords": "firewood, wood, logs, charcoal, coal, fire, campfire, bonfire, bbq, barbecue, grill, camping, delivery, حطب, فحم, نار, شواء, مخيم, كشتة",
+  "phone": "",
+  "whatsapp": "",
+  "website": "",
+  "maps": "",
+  "onlyOnAskLiwa": true,
+  "deliversToCamp": true
+ },
+ {
+  "id": "D05",
+  "name": "[Demo] Liwa Wildflower Honey",
+  "type": "Food products",
+  "area": "Liwa Oasis",
+  "description": "Local honey in small jars and gift packs.",
+  "keywords": "honey, sidr honey, natural, local produce, gift, souvenir, sweet, عسل, سدر, هدية",
+  "phone": "",
+  "whatsapp": "",
+  "website": "",
+  "maps": "",
+  "onlyOnAskLiwa": true,
+  "deliversToCamp": true
+ },
+ {
+  "id": "D06",
+  "name": "[Demo] Moreeb Night Karak",
+  "type": "Food & cafés",
+  "area": "Near Tal Moreeb",
+  "description": "Karak tea and chebab pancakes from a family stand. Open late during the festival.",
+  "keywords": "karak, chai, tea, coffee, hot drinks, late night, night, snacks, chebab, pancakes, breakfast, sweet, كرك, شاي, قهوة, جباب, سهرة, ليل",
+  "phone": "",
+  "whatsapp": "",
+  "website": "",
+  "maps": "",
+  "onlyOnAskLiwa": true,
+  "deliversToCamp": true
+ },
+ {
+  "id": "D07",
+  "name": "[Demo] Desert Breakfast Box",
+  "type": "Home kitchen",
+  "area": "Mezaira'a",
+  "description": "Breakfast boxes with balaleet and regag bread delivered to camps at sunrise.",
+  "keywords": "breakfast, morning, sunrise, balaleet, regag, bread, eggs, food, delivery, camp delivery, فطور, ريوق, بلاليط, رقاق, توصيل",
+  "phone": "",
+  "whatsapp": "",
+  "website": "",
+  "maps": "",
+  "onlyOnAskLiwa": true,
+  "deliversToCamp": true
+ },
+ {
+  "id": "D08",
+  "name": "[Demo] Liwa Camp Gear Rental",
+  "type": "Camping supplies",
+  "area": "Liwa Oasis",
+  "description": "Rent tents and carpets and lanterns and camp stoves by the night. Set-up help available.",
+  "keywords": "tent, tents, rent, rental, camping gear, camping equipment, carpet, rug, lantern, light, stove, gas, chairs, setup, خيمة, خيام, إيجار, تأجير, معدات تخييم, سجاد, فانوس",
+  "phone": "",
+  "whatsapp": "",
+  "website": "",
+  "maps": "",
+  "onlyOnAskLiwa": true,
+  "deliversToCamp": true
+ },
+ {
+  "id": "R01",
+  "name": "Liwa Dates Festival",
+  "type": "Festival / Event",
+  "area": "Liwa",
+  "description": "The Liwa Date Festival is an annual summer event in Liwa celebrating dates and local farming. It does not run during winter.",
+  "keywords": "dates, date festival, festival, event, farmers, farming, rutab, competition, culture, heritage, summer, مهرجان, مهرجان ليوا للرطب, رطب, تمور, مزارعين",
+  "phone": "",
+  "whatsapp": "",
+  "website": "",
+  "maps": "",
+  "onlyOnAskLiwa": false,
+  "deliversToCamp": false
+ },
+ {
+  "id": "R02",
+  "name": "Al Maha Cafe",
+  "type": "Cafe",
+  "area": "Liwa",
+  "description": "Cafe in Liwa. Check the menu with the cafe.",
+  "keywords": "cafe, coffee, tea, drinks, hot drinks, snacks, sit down, hangout, مقهى, كافيه, قهوة, شاي",
+  "phone": "971565434233",
+  "whatsapp": "",
+  "website": "",
+  "maps": "",
+  "onlyOnAskLiwa": false,
+  "deliversToCamp": false
+ },
+ {
+  "id": "R03",
+  "name": "Western Liwa Hotel",
+  "type": "Hotel",
+  "area": "Liwa",
+  "description": "Hotel in Liwa offering rooms for visitors.",
+  "keywords": "hotel, stay, sleep, rooms, room, accommodation, lodging, night, overnight, booking, فندق, إقامة, غرفة, سكن, مبيت",
+  "phone": "97128944777",
+  "whatsapp": "",
+  "website": "",
+  "maps": "",
+  "onlyOnAskLiwa": false,
+  "deliversToCamp": false
+ },
+ {
+  "id": "R04",
+  "name": "Liwa Hotel",
+  "type": "Hotel",
+  "area": "Liwa",
+  "description": "Hotel in Liwa offering rooms for visitors.",
+  "keywords": "hotel, stay, sleep, rooms, room, accommodation, lodging, night, overnight, booking, فندق, إقامة, غرفة, سكن, مبيت",
+  "phone": "97128948000",
+  "whatsapp": "",
+  "website": "",
+  "maps": "",
+  "onlyOnAskLiwa": false,
+  "deliversToCamp": false
+ },
+ {
+  "id": "R05",
+  "name": "Grocery",
+  "type": "Supermarket / Grocery",
+  "area": "Liwa",
+  "description": "Grocery store in Liwa for food and everyday supplies.",
+  "keywords": "grocery, groceries, supermarket, shop, store, food, snacks, water, drinks, supplies, essentials, bread, milk, بقالة, سوبرماركت, مواد غذائية, ماي, ماء, مشروبات",
+  "phone": "971504842999",
+  "whatsapp": "",
+  "website": "",
+  "maps": "",
+  "onlyOnAskLiwa": false,
+  "deliversToCamp": false
+ },
+ {
+  "id": "R06",
+  "name": "KFC",
+  "type": "Restaurant",
+  "area": "Liwa",
+  "description": "Fast food restaurant serving fried chicken, burgers and meals.",
+  "keywords": "kfc, fried chicken, chicken, burger, burgers, fast food, fries, meal, dinner, lunch, takeaway, restaurant, food, دجاج, دجاج مقلي, برجر, وجبات سريعة, مطعم",
+  "phone": "971600522252",
+  "whatsapp": "",
+  "website": "",
+  "maps": "",
+  "onlyOnAskLiwa": false,
+  "deliversToCamp": false
+ },
+ {
+  "id": "D09",
+  "name": "[Demo] Al Dhafra Oud & Bukhoor",
+  "type": "Perfume",
+  "area": "Madinat Zayed",
+  "description": "Home-blended bukhoor and oud oils in small batches.",
+  "keywords": "oud, bukhoor, perfume, fragrance, incense, scent, gift, souvenir, عود, بخور, عطر, دخون, هدية",
+  "phone": "",
+  "whatsapp": "",
+  "website": "",
+  "maps": "",
+  "onlyOnAskLiwa": true,
+  "deliversToCamp": false
+ },
+ {
+  "id": "D10",
+  "name": "[Demo] Henna by Mariam",
+  "type": "Beauty",
+  "area": "Mezaira'a",
+  "description": "Henna designs at home or at your camp for families.",
+  "keywords": "henna, mehndi, hands, design, beauty, women, kids, family, event, حناء, حنا, نقش",
+  "phone": "",
+  "whatsapp": "",
+  "website": "",
+  "maps": "",
+  "onlyOnAskLiwa": true,
+  "deliversToCamp": true
+ },
+ {
+  "id": "D11",
+  "name": "[Demo] Dune Tyre Help",
+  "type": "Car care",
+  "area": "Near Tal Moreeb",
+  "description": "Tyre re-inflation and basic help after dune driving.",
+  "keywords": "tyre, tire, air, inflate, pressure, puncture, flat tyre, car, 4x4, dune driving, help, stuck, compressor, إطار, تاير, هواء, بنشر, سيارة, تطعيس",
+  "phone": "",
+  "whatsapp": "",
+  "website": "",
+  "maps": "",
+  "onlyOnAskLiwa": true,
+  "deliversToCamp": true
+ },
+ {
+  "id": "D12",
+  "name": "[Demo] Liwa Fresh Vegetables",
+  "type": "Dates & farms",
+  "area": "Liwa Oasis",
+  "description": "Seasonal vegetables picked the same morning. Small boxes for campers.",
+  "keywords": "vegetables, veg, fresh produce, tomatoes, cucumber, salad, farm, local produce, cooking, خضار, خضروات, طماط, خيار, مزرعة",
+  "phone": "",
+  "whatsapp": "",
+  "website": "",
+  "maps": "",
+  "onlyOnAskLiwa": true,
+  "deliversToCamp": true
+ },
+ {
+  "id": "D13",
+  "name": "[Demo] Grandma's Luqaimat",
+  "type": "Food products",
+  "area": "Madinat Zayed",
+  "description": "Fresh luqaimat with date syrup. Party trays to order.",
+  "keywords": "luqaimat, sweets, dessert, sweet, date syrup, snacks, party, tray, لقيمات, حلويات, دبس",
+  "phone": "",
+  "whatsapp": "",
+  "website": "",
+  "maps": "",
+  "onlyOnAskLiwa": true,
+  "deliversToCamp": true
+ },
+ {
+  "id": "D14",
+  "name": "[Demo] Liwa Star Walks",
+  "type": "Experiences",
+  "area": "Near Tal Moreeb",
+  "description": "Guided evening walks on the dunes to learn the stars and desert stories from a local guide.",
+  "keywords": "stars, stargazing, astronomy, night walk, guide, tour, desert, dunes, stories, activity, experience, kids, family, نجوم, رحلة, جولة, مرشد, صحراء, كثبان",
+  "phone": "",
+  "whatsapp": "",
+  "website": "",
+  "maps": "",
+  "onlyOnAskLiwa": true,
+  "deliversToCamp": false
+ },
+ {
+  "id": "D15",
+  "name": "[Demo] Palm Frond Crafts",
+  "type": "Crafts",
+  "area": "Liwa Oasis",
+  "description": "Traditional palm-leaf baskets and mats made by local women.",
+  "keywords": "palm, palm leaf, khoos, basket, mat, handmade, crafts, souvenir, gift, heritage, سعف, خوص, سلة, حصير, حرف",
+  "phone": "",
+  "whatsapp": "",
+  "website": "",
+  "maps": "",
+  "onlyOnAskLiwa": true,
+  "deliversToCamp": false
+ },
+ {
+  "id": "D16",
+  "name": "[Demo] Liwa Ice & Water Delivery",
+  "type": "Camping supplies",
+  "area": "Near Tal Moreeb",
+  "description": "Ice bags and water cartons delivered to camps.",
+  "keywords": "ice, water, cold drinks, cooler, drinks, delivery, camp delivery, ثلج, ماي, ماء, توصيل",
+  "phone": "",
+  "whatsapp": "",
+  "website": "",
+  "maps": "",
+  "onlyOnAskLiwa": true,
+  "deliversToCamp": true
+ }
+];
+
+/* Shared search: matches keyword phrases first, then single words */
+const STOPWORDS = new Set(["where","what","which","find","some","the","and","for","near","nearby","can","get","buy","want","need","place","places","good","best","delicious","nice","any","there","here","with","from","you","your","how","does","have","has","shop","liwa","dhafra","ليوا","الظفرة","وين","اين","أين","ابغى","ابي","أبي","أبغى","في","من","عن","على"]);
+function variants(w){
+  const v = [w];
+  if(w.length > 3 && w.endsWith("s")) v.push(w.slice(0, -1));
+  if(w.startsWith("ال") && w.length > 4) v.push(w.slice(2));
+  return v;
+}
+function searchDirectory(q, dir){
+  const text = q.toLowerCase();
+  const words = text.split(/[^\p{L}\p{N}]+/u).filter(w => w.length > 2 && !STOPWORDS.has(w));
+  return dir.map(b => {
+    const phrases = (b.keywords || "").toLowerCase().split(",").map(x => x.trim()).filter(Boolean);
+    const hay = [b.name, b.type, b.description, b.keywords].join(" ").toLowerCase();
+    let score = 0;
+    phrases.forEach(p => { if(p.length > 2 && text.includes(p)) score += p.includes(" ") ? 4 : 3; });
+    words.forEach(w => { if(variants(w).some(v => hay.includes(v))) score += 1; });
+    return {b, score};
+  }).filter(x => x.score > 0).sort((a, b) => b.score - a.score)
+    .filter((x, i, arr) => x.score >= Math.max(2, arr[0].score * 0.6)).slice(0, 3).map(x => x.b);
+}
+
+const msgs = document.getElementById("msgs");
+const form = document.getElementById("form");
+const input = document.getElementById("q");
+document.getElementById("modeBadge").textContent = API_URL ? "Live" : "Demo";
+
+function addMsg(text, who){
+  const d = document.createElement("div");
+  d.className = "msg " + who;
+  d.dir = "auto";
+  d.textContent = text;
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function track(type, id){
+  if(!API_URL) return;
+  fetch(API_URL + "?event=click&type=" + encodeURIComponent(type) + "&id=" + encodeURIComponent(id), {mode:"no-cors"}).catch(()=>{});
+}
+
+function addBiz(b){
+  const d = document.createElement("div");
+  d.className = "biz";
+  const name = document.createElement("b"); name.textContent = b.name;
+  const meta = document.createElement("div"); meta.className = "meta"; meta.textContent = (b.type || "") + (b.area ? " · " + b.area : "");
+  const acts = document.createElement("div"); acts.className = "acts";
+  const links = [
+    ["📞 Call", b.phone ? "tel:" + b.phone : "", "call"],
+    ["💬 WhatsApp", b.whatsapp ? "https://wa.me/" + b.whatsapp : "", "whatsapp"],
+    ["📍 Directions", b.maps || "", "directions"],
+    ["🌐 Website", b.website ? (/^https?:\/\//.test(b.website) ? b.website : "https://" + b.website) : "", "website"]
+  ];
+  links.forEach(([label, href, type]) => {
+    if(!href) return;
+    const a = document.createElement("a");
+    a.textContent = label; a.href = href; a.target = "_blank"; a.rel = "noopener";
+    a.addEventListener("click", () => track(type, b.id));
+    acts.appendChild(a);
+  });
+  const tags = [];
+  if(b.onlyOnAskLiwa) tags.push("Only on Ask Liwa");
+  if(b.deliversToCamp) tags.push("Delivers to your camp");
+  if(tags.length){
+    const t = document.createElement("div");
+    t.className = "meta";
+    t.style.color = "#2f6b4f";
+    t.style.fontWeight = "600";
+    t.textContent = tags.join(" · ");
+    d.append(name, meta, t);
+  }else{
+    d.append(name, meta);
+  }
+  if(acts.children.length) d.appendChild(acts);
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function demoAnswer(q){
+  const hits = searchDirectory(q, SAMPLE_DIRECTORY);
+  if(!hits.length){
+    return {answer:"This demo couldn't find a match for that. In the live version, requests like this go to the Opportunity Board so local people can see what visitors want.", businesses:[]};
+  }
+  return {answer:"Here's what I found (demo mode, using the sample directory):", businesses:hits};
+}
+
+async function ask(q){
+  addMsg(q, "user");
+  const typing = document.createElement("div");
+  typing.className = "typing"; typing.textContent = "Ask Liwa is typing…";
+  msgs.appendChild(typing);
+  let res;
+  try{
+    if(API_URL){
+      const r = await fetch(API_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({question:q})});
+      res = await r.json();
+    }else{
+      await new Promise(r => setTimeout(r, 600));
+      res = demoAnswer(q);
+    }
+  }catch(e){
+    res = {answer:"Sorry, I couldn't connect right now. Please try again in a moment.", businesses:[]};
+  }
+  typing.remove();
+  addMsg(res.answer, "bot");
+  (res.businesses || []).forEach(addBiz);
+}
+
+function send(){
+  const q = input.value.trim();
+  if(!q) return;
+  input.value = "";
+  ask(q);
+}
+document.getElementById("send").addEventListener("click", send);
+input.addEventListener("keydown", e => {
+  if(e.key === "Enter" && !e.isComposing){ e.preventDefault(); send(); }
+});
+
+document.querySelectorAll("#chips button").forEach(b =>
+  b.addEventListener("click", () => ask(b.textContent.replace(/^[^\w؀-ۿ]+/, "").trim()))
+);
+
+document.querySelectorAll(".cat").forEach(c =>
+  c.addEventListener("click", () => {
+    document.getElementById("ask").scrollIntoView({behavior:"smooth", block:"center"});
+    setTimeout(() => ask(c.dataset.q), 400);
+  })
+);
+</script>
+</body>
+</html>
