@@ -1,186 +1,139 @@
-# Ask Liwa 🏜️💬
+# Ask Liwa 🏜️💬 · اسأل ليوا
 
-### Every visitor question is a business waiting to happen.
+**Every visitor question is a business waiting to happen.**
 
-**Ask Liwa** is a free AI guide for visitors to Liwa and Al Dhafra. Ask it anything, from fresh dates to a late-night karak near the dune, and it points you to a **real local business**. When it *can't* answer, that question isn't wasted: it becomes part of a public **Opportunity Board**, showing the people of Al Dhafra exactly what visitors want and can't find yet.
+Ask Liwa is a free AI guide for visitors to Liwa and Al Dhafra. Ask it anything in Arabic or English, from fresh dates to a late-night karak near the dune, and it points you to a real local place, with one tap to call, WhatsApp or get directions. When it can't answer, the question isn't wasted. It goes onto a public **Opportunity Board** that shows the people of Al Dhafra what visitors want and can't find yet.
 
 Built for the **Tatweer Hackathon Edition 2, Track 2: Community** ("From visitors to opportunity").
 
-> Status: in development (December 2026). Launching for the Liwa International Festival, 11 December 2026 to 2 January 2027.
+> **Status:** live pilot for the Liwa International Festival, **11 December 2026 to 2 January 2027**.
+> **Try it:** [https://YOUR-USERNAME.github.io/ask-liwa/](https://YOUR-USERNAME.github.io/ask-liwa/) · **Set it up yourself:** [SETUP.md](SETUP.md)
 
 ---
 
 ## The story in 30 seconds
 
-Picture this. It's 9 pm at Tal Moreeb. A family from Dubai has been camping for two days. They're out of firewood, they want fresh Liwa dates to take home, and their kids want breakfast somewhere that isn't the car.
+It's 9 pm at Tal Moreeb. A family from Dubai has been camping for two days. They're out of firewood, they want fresh Liwa dates to take home, and their kids want breakfast somewhere that isn't the car.
 
-Ten minutes away, there's a farm selling dates, a shop with firewood and a café that opens at 6 am.
+About 20 minutes' drive away, in Mezaira'a, there's a co-op with water and supplies and a hilltop hotel that serves breakfast, and Liwa Dates sells boxes of local dates. They'll never find each other. The family drives home with their money still in their pocket.
 
-**They'll never find each other.** The family drives home with their money still in their pocket, and the farm never knew they were there.
-
-Multiply that by hundreds of thousands of visitors. That's the problem Ask Liwa solves.
-
----
+Multiply that by **more than 700,000 visitors** (last edition of the festival, 23 days, [TradeArabia](https://tradearabia.com/News/488185)). That's the problem Ask Liwa solves.
 
 ## The problem
 
-The Liwa International Festival attracted **more than 700,000 visitors over 23 days** last year ([TradeArabia](https://tradearabia.com/News/488185)). Yet the Tatweer challenge itself points out that most of the value of those visits leaves Al Dhafra when the visitors do.
-
-- Some campers spend their whole trip at Tal Moreeb and never reach Liwa Village or the towns beyond ([Khaleej Times](https://khaleejtimes.com/uae/9c-sunrise-atop-uaes-tallest-dune-camping-sleepless-nights-drifting-draw-desert-lovers-to-liwa?amp=1)).
-- The festival's official app covers event schedules, announcements and camping bookings ([TradeArabia](https://tradearabia.com/News/488185)), but **no tool points visitors to local businesses across the region.**
-- **No one records what visitors look for but can't find.** That demand simply disappears.
-
-The result: local farms, shops and family businesses miss customers, and young people in Al Dhafra have no data on which new businesses visitors would actually pay for.
-
----
+- Most of the value of festival visits leaves Al Dhafra with the visitors. Many campers stay around Tal Moreeb and never reach Liwa's villages, forts or Madinat Zayed.
+- The festival's official app covers the event calendar, announcements and camping/RV bookings ([Khaleej Times](https://www.khaleejtimes.com/travel/uae-attractions/abu-dhabi-liwa-international-festival-2026-start-official-app)). It doesn't point visitors to local businesses across the region.
+- Nobody records what visitors look for but can't find. That demand simply disappears, so young people in Al Dhafra have no data on what new businesses visitors would pay for.
 
 ## How Ask Liwa works
 
-### For visitors: ask, find, go
+**For visitors: ask, find, go**
+1. Scan a QR poster at a local shop or open the link. No app, no sign-up.
+2. Ask in Arabic or English, the way you'd ask a friend. Follow-up questions work ("and in Madinat Zayed?").
+3. Get real places from our directory with phone, hours (where known), distance ("📍 Near me") and the source of every listing.
+4. One tap to **call**, **WhatsApp** (pre-filled: *"I found you on Ask Liwa"*) or get **directions**.
+5. Ask "what's on today?" to get the festival schedule. In an emergency it gives 999 and 998 first.
 
-1. **Scan a QR code** or open a link. No app, no sign-up.
-2. **Ask in Arabic or English**, the way you'd ask a friend.
-3. **Get real local answers** with location, phone number and opening hours.
-4. **One tap** to call, message on WhatsApp or get directions.
+**For local businesses: be found**
+- Free listing, by filling a short form on the site. A volunteer checks it, then it goes live.
+- A count of how many visitors were sent their way (calls, WhatsApps, directions), plus a free QR poster that tracks visitors it brings.
 
-```
-You:        Where can I buy fresh dates near Mezaira'a?
-Ask Liwa:   Here are 3 local farms and shops selling Liwa dates near you...
-            📍 Directions   📞 Call   💬 WhatsApp
-```
+**For the community: the Opportunity Board**
+Every question Ask Liwa can't answer is labelled ("Camping gear rental", "Tyre puncture repair"), counted and ranked publicly. Each item has an **"I can offer this →"** button. A local person can sign up to meet that need, a volunteer approves it, and Ask Liwa starts sending visitors to them. **Demand → board → new local business → visitors.** That's the loop.
 
-### For local businesses: be found
-
-- Free listing in the Ask Liwa directory.
-- A simple count of how many visitors were sent your way.
-- No app, no fees, no technical skills needed.
-
-### The Opportunity Board: the part nobody else has
-
-Every question Ask Liwa **can't** answer is logged, grouped and ranked:
-
-```
-🔥 What visitors asked for this week and couldn't find:
-
-  1. Camping gear rental near Tal Moreeb       47 requests
-  2. Late-night food near the dune             39 requests
-  3. Car wash after dune driving               28 requests
+```mermaid
+flowchart LR
+  V[Visitor's phone<br/>QR poster or link] -->|question, Arabic or English| W[Website<br/>GitHub Pages]
+  W --> A[Apps Script backend]
+  A <--> D[(Google Sheet<br/>Directory + Events)]
+  A <-->|directory + question| G[Gemini AI]
+  A --> L[(Questions + Clicks<br/>anonymous)]
+  L --> B[Opportunity Board<br/>+ impact numbers]
+  B -->|I can offer this| S[(Submissions)]
+  S -->|volunteer approves| D
 ```
 
-*(Example only. Real data will come from the live pilot.)*
+## Built to be trusted
 
-That's not a complaint list. **That's a business plan, backed by real demand.** Any young person or family in Al Dhafra can look at the board and see exactly what to start.
+- **No made-up places.** The AI may only recommend places from the directory, by ID. The backend throws away any ID it doesn't know, and removes phone numbers and links from the AI's text. Contact details come only from the directory.
+- **Every listing shows where it came from:** ✅ Confirmed by owner · 🏛️ Official info · 👥 Added by visitors (checked) · From public listings. Each row in the Sheet has a `source` column.
+- **Never a dead end.** If the AI is down or out of free quota, the same answers come from keyword search over the directory. If the internet is weak, the site answers from a saved copy of the directory.
+- **Moderated community input.** New places, corrections and reviews go to a moderation sheet first. Spam traps, rate limits and protection against spreadsheet formula injection are built in.
+- **Privacy first.** No sign-up, no names. Phone numbers and emails typed into questions are redacted before saving. Visitors are counted with a salted, anonymous ID. Location is used only to sort results and is never stored.
+- **Local first.** Chains are labelled, and the AI suggests family and local businesses first.
 
----
+## What we measure (live numbers from the pilot)
+
+The site shows these live in the "Proof, not promises" section, and **🐪 Ask Liwa › Build impact report** exports them.
+
+| Metric | Value (update before submission) |
+|---|---|
+| Questions asked | — |
+| Visitors helped (anonymous) | — |
+| Calls, WhatsApps and directions to local places | — |
+| Places in the directory / confirmed by their owners | 34 / — |
+| Unmet needs on the Opportunity Board | — |
+| Found the answer helpful (👍) | — |
+| Visitors brought by partner QR posters | — |
 
 ## Who benefits
 
 | Who | What they get |
-| --- | --- |
-| 🧳 **Visitors and campers** | Fast, honest answers about where to eat, shop, refuel and explore |
-| 🏪 **Local businesses** (farms, shops, cafés, family sellers) | More customers, for free |
-| 🚀 **Young people and families in Al Dhafra** | Proven demand for new businesses, before they spend a dirham |
-| 🏛️ **Youth councils, the municipality and event organizers** | A seasonal report of what visitors need |
-
----
+|---|---|
+| 🧳 Visitors and campers | Fast, honest answers in Arabic or English about where to eat, shop, refuel, stay and explore, plus emergency numbers |
+| 🏪 Local businesses | More customers, for free. Proof of how many visitors were sent to them |
+| 🚀 Young people and families in Al Dhafra | Real demand data before they spend a dirham |
+| 🏛️ Youth council, municipality, event organisers | A seasonal report of what visitors needed and couldn't find |
 
 ## Why it's different
 
+See [EXISTING_SOLUTIONS.md](EXISTING_SOLUTIONS.md) for the full comparison. In short:
+
 | | What exists today | Ask Liwa |
-| --- | --- | --- |
-| Official festival app | Schedules, announcements, camping bookings | Points visitors to local businesses across Al Dhafra |
-| Map apps | Navigation and the festival map | Answers real questions with checked local listings |
-| Search engines | Generic results, often outdated | A checked local directory, in Arabic and English |
-| Visitor demand | Disappears | Becomes a public Opportunity Board for local people |
-
----
-
-## Built to be trusted
-
-- **No made-up answers.** Ask Liwa answers only from a checked directory of real local businesses. If it doesn't know, it says so, and that question goes to the Opportunity Board.
-- **Checked by people.** Business details come from public listings and are confirmed directly with businesses where possible.
-- **Privacy first.** No sign-up, no personal data required. Questions are logged anonymously.
-
----
-
-## What we measure
-
-We will report real numbers from the pilot, including:
-
-- Visitors using Ask Liwa
-- Questions asked
-- Visitors sent to local businesses (calls, WhatsApp messages, directions)
-- Local businesses listed
-- Top unmet visitor needs on the Opportunity Board
-- Confirmations from businesses that customers came through Ask Liwa
-
----
-
-## Sustainability
-
-- **Almost free to run:** simple web hosting plus small AI usage costs.
-- **Grows with every season:** the Liwa International Festival, the Liwa Date Festival and the whole winter camping season.
-- **Paths to funding:** optional featured listings for local businesses, and a seasonal visitor-demand report for local organizations.
-- **Open source:** any region or event in the UAE can reuse it.
-
----
-
-## Roadmap
-
-- [x] Problem research and Check-in 1
-- [ ] Verified directory of 40 to 60 Al Dhafra businesses
-- [ ] AI chat guide (MVP)
-- [ ] Click and question logging
-- [ ] Opportunity Board
-- [ ] Launch for the Liwa International Festival
-- [ ] Business confirmations and user feedback
-- [ ] WhatsApp version and more regions
-
----
-
-## Tech stack
-
-- Mobile-first web chat (no download)
-- AI model that answers only from our verified directory
-- Google Sheets or a lightweight database for the directory and logs
-- Free or low-cost hosting
-- API keys kept on the server, never in this repository
-
-*(To be updated as the build progresses.)*
-
----
+|---|---|---|
+| Official festival app | Calendar, announcements, camping bookings | Points visitors to local businesses across Al Dhafra |
+| Map apps and search | Listings, often incomplete for small Liwa businesses | Conversational answers from a sourced directory, Arabic first |
+| Delivery apps | Vendors on their platform, mainly in Madinat Zayed | Farms, home businesses, heritage, festival info, emergency numbers |
+| General AI chatbots | Can invent places and numbers | Can only recommend listed places, and shows the source of each |
+| Visitor demand | Disappears | Public Opportunity Board with "I can offer this" |
 
 ## Repository structure
 
 ```
-/src            Source code
-/data           Business directory (public information only)
-/proof          Anonymized usage data, screenshots, recordings and feedback
-/partnership    Proof of partnership with local Al Dhafra entities
-EXISTING_SOLUTIONS.md   What already exists and how we differ
-AI_TOOLS.md             AI tools used and what for
-SUSTAINABILITY.md       Costs, funding and long-term plan
+index.html            The website (GitHub Pages serves the repo root)
+poster.html           Printable QR poster with per-shop visitor tracking
+og-image.png          Link-preview image
+src/
+  backend/Code.gs     Google Apps Script backend: paste into your Sheet (SETUP.md)
+  backend/appsscript.json  Optional Apps Script manifest
+  shared.js           Search and fallback logic shared by website and backend
+data/                 Starting directory and events (public sources), see data/README.md
+proof/                Anonymised usage data, screenshots, recordings, feedback
+partnership/          Remote partnership kit: scripts, letter templates, tracker
+tests/                Backend tests, browser tests, local mock of Google's servers
+tools/build.js        Copies shared.js + data into the website and backend
+EXISTING_SOLUTIONS.md · AI_TOOLS.md · SUSTAINABILITY.md · PILOT_PLAN.md · SETUP.md
 ```
 
----
+## Tech stack
+
+- Mobile-first website in one HTML file: no framework, no build needed to deploy, works on any phone browser, fully bilingual with right-to-left Arabic.
+- Google Apps Script + Google Sheets: free, and the team moderates everything from a spreadsheet.
+- Google Gemini API (free tier), with a chain of models and keyword-search fallback. Any OpenAI-compatible API can be used instead.
+- API keys are stored in Apps Script's private Script Properties, never in this repository.
+- Tested with Node's built-in test runner and Playwright (demo, live and failure modes; English and Arabic; desktop and mobile).
 
 ## Team
 
-- Christy — [role]
-- Amal — [role]
-
----
+- Christy: [role]
+- Amal: [role]
 
 ## AI tools used
 
-AI is part of the product (the chat guide) and was also used for research and planning. A full list is in `AI_TOOLS.md`, as required by the hackathon.
-
----
+AI is part of the product (the chat guide) and was used to help build it. Full details in [AI_TOOLS.md](AI_TOOLS.md), as the hackathon requires.
 
 ## License
 
-MIT License. This project is open source, as required by the Tatweer Hackathon.
+MIT License, see [LICENSE](LICENSE). This project is open source, as required by the Tatweer Hackathon.
 
----
-
-**Ask Liwa: because every question a visitor asks is an opportunity for Al Dhafra.**
+*Ask Liwa: because every question a visitor asks is an opportunity for Al Dhafra.*

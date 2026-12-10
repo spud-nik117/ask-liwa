@@ -1,11 +1,4 @@
-# Never commit secrets or personal data
-*.env
-.env*
-secrets*
-*credentials*
-*.key
-/private/
-raw-data/
-*.log
+node_modules/
+tests/screenshots/
 .DS_Store
-Thumbs.db
+*.log

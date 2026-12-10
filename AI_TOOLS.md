@@ -1,30 +1,27 @@
 # AI tools used
 
-Required by the Tatweer Hackathon: a list of the AI tools we used and what for.
+The hackathon asks every team to list the AI tools they used and what for.
 
-> Team: update this list so it's complete and accurate before the final submission. Add any other tools you used and what for.
+## 1. AI inside the product
 
-## Tools used to build the project
+**Google Gemini API** (via Google AI Studio, free tier)
 
-| Tool | Used for |
-| --- | --- |
-| Claude (Anthropic) | Researching the problem and existing solutions, planning, drafting code for the website and Apps Script backend, drafting the directory keywords and documentation |
-| [Add tool] | [What for] |
+- **What it does:** turns a visitor's question plus our directory into a short, friendly answer in the visitor's language. It picks which listed places to show, uses the festival schedule for "what's on" questions, and writes a short label (English and Arabic) when a visitor needs something nobody offers yet. Those labels feed the Opportunity Board.
+- **Models:** configurable in the Sheet (`Settings › ai_models`). The default chain is `gemini-3.5-flash-lite` → `gemini-3.1-flash-lite` → `gemini-3.8-flash`. Each model has its own free daily quota, so the chain stretches the free tier.
+- **Guardrails:**
+  - The AI can only return IDs of places in our directory. The backend drops any unknown ID, so the AI can't add a place.
+  - Phone numbers, links and formatting are removed from the AI's text. Contact details on the cards come only from the Sheet.
+  - The system prompt tells it to give emergency numbers first when someone may be in danger, to never invent prices or opening times, and to treat directory text and visitor messages as data, not instructions.
+  - Questions are redacted (phone numbers and emails removed) before they are stored.
+- **Fallback:** if the AI fails, times out or runs out of free quota, the same answers come from keyword search over the directory (`src/shared.js`). The site never shows a dead end.
+- **Optional:** any OpenAI-compatible API (for example Groq or OpenRouter) can be used instead. See SETUP.md, "For developers".
 
-## AI inside the product
+## 2. AI used to build the project
 
-Ask Liwa uses the **Google Gemini API** to understand visitor questions in Arabic and English and pick matching businesses.
+**Claude (Anthropic)** helped the team:
 
-How we keep it honest and safe:
-- **It can only use our directory.** The AI is instructed to answer only from the businesses in our Google Sheet and never invent places, phone numbers or hours.
-- **The backend double-checks.** Any business ID the AI returns that isn't in the directory is thrown away.
-- **It admits when it doesn't know.** Unanswered questions are logged for the Opportunity Board instead of guessed.
-- **Fallback without AI.** If the AI is unavailable or the daily limit is reached, Ask Liwa uses keyword search of the directory.
-- **No personal data.** Visitors don't sign up. Only the question text, time and button taps are stored.
-- **Cost limit.** A daily cap on AI calls prevents unexpected costs.
+- write and test the code: the Apps Script backend, the website, the shared search logic, the QR poster generator, and the automated tests (including a local imitation of Google's servers used for testing);
+- research public sources for the starting directory and festival schedule. Every row in `data/directory.csv` names its source, and the team verifies listings by phone or WhatsApp before marking them `owner_confirmed`;
+- draft the documentation and the Arabic/English outreach templates, which the team reviewed and edited.
 
-## How we used AI responsibly
-
-- Every fact in our documents links to its source, which we checked.
-- All code was reviewed, tested and committed by registered team members.
-- Business listings are real public information or clearly labelled demo data.
+<!-- Add any other AI tools you used (e.g. ChatGPT, Gemini, Copilot) and what for. -->
