@@ -125,8 +125,8 @@ EXISTING_SOLUTIONS.md · AI_TOOLS.md · SUSTAINABILITY.md · PILOT_PLAN.md · SE
 
 ## Team
 
-- Christy: [role]
-- Amal: [role]
+- Christy
+- Amal
 
 ## AI tools used
 
